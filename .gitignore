@@ -1,0 +1,7 @@
+/pictures/*
+!/pictures/README.md
+
+/resources/*
+!/resources/sq-6/
+/resources/sq-6/*
+!/resources/sq-6/README.md
