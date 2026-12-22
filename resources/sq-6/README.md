@@ -4,6 +4,12 @@ Source: [SQ-6 resources page](https://www.allen-heath.com/hardware/sq/sq-6/resou
 
 Downloaded copies are excluded from Git. Relative links below require the local collection. For online copies and downloads, start at the Allen & Heath resources page above.
 
+## FBC console snapshots
+
+- [2026-12-21 — FBC 10:30](extractions/2026-12-21/README.md): first saved reference for the post-Christmas-program remap. `FBC 10:30` is the regular weekly scene; data from other scenes is archived separately inside the snapshot.
+
+Put future extractions in separate `extractions/YYYY-MM-DD/` folders using the source show date. Keep the weekly scene at the top of each snapshot, note its source and verification limits, and leave older snapshots intact. Extracted data is local only and outside `public/`.
+
 ## Documentation
 
 - [SQ Firmware Reference Guide](documents/firmware-reference/index.html) (offline HTML)
