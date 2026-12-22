@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Public routing reference for the Allen &amp; Heath SQ-6 weekly scene at FBC Andalusia.">
+<title>FBC Tech · SQ-6 input/output map</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#08101d;color:#eaf2fc;--accent:#67e8f9;--muted:#adbed4;--line:#31435c}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 2rem,64rem);margin:auto;padding:1.5rem 0 3rem}a{color:var(--accent);text-underline-offset:.2em}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.08;margin:.45rem 0 1rem;letter-spacing:-.035em}h2{margin:1.65rem 0 .35rem}p{max-width:72ch;margin:.5rem 0}.eyebrow{color:var(--accent);font:700 .8rem ui-monospace,monospace;letter-spacing:.12em;margin-top:1.6rem}.note{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.1rem 0}nav a{padding:.52rem .68rem;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#101c2f}table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1rem 0 1.5rem}caption{text-align:left;color:var(--accent);font-weight:700;padding:.5rem 0}th,td{border-bottom:1px solid var(--line);text-align:left;padding:.45rem .6rem;vertical-align:top;overflow-wrap:anywhere}thead{background:#192940}tbody tr:nth-child(odd){background:#101c2f}th:first-child{width:22%;font-variant-numeric:tabular-nums}th:last-child{width:34%}footer{border-top:1px solid var(--line);padding-top:1rem}label{font-weight:700}input{display:block;width:min(100%,30rem);padding:.6rem .75rem;margin:.35rem 0;border:1px solid var(--line);border-radius:6px;font:inherit;background:#101c2f;color:inherit}
+section[aria-labelledby="inputs"] th:first-child{width:19%}section[aria-labelledby="inputs"] th:last-child{width:30%}
+@media(max-width:30rem){th,td{padding:.4rem .28rem}}@media print{:root{color-scheme:light;background:white;color:black;--accent:#064052;--muted:#333;--line:#bbb}nav,form,footer{display:none}thead,tbody tr:nth-child(odd){background:white}main{width:100%}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="index.html">Documentation index</a>
+<p class="eyebrow">FBC TECH / CONSOLE REFERENCE</p>
+<h1>SQ-6 input/output map</h1>
+<p>Saved weekly scene <strong>FBC 10:30</strong> · <time datetime="2026-12-21">December 21, 2026</time>.</p>
+<p class="note">This is the console’s saved logical patch, not a live reading or a cable trace. An assignment does not mean an output is connected or carrying signal. See <a href="connections.html">Church audio connections</a> for traced routes and open checks. Personal names have been withheld from console labels.</p>
+</header>
+<nav aria-label="Jump to patch table"><a href="#inputs">Inputs</a><a href="#local">Local</a> <a href="#slink">SLink</a> <a href="#me">ME</a> <a href="#usb">USB</a> <a href="#io-port">I/O Port</a></nav>
+<form id="filter" role="search" hidden>
+<label for="query">Filter inputs and outputs</label>
+<input id="query" type="search" placeholder="Try Snake 2, Main L/R, or Tie line" autocomplete="off">
+<p id="filter-status" class="note" role="status"></p>
+</form>
+<section aria-labelledby="inputs">
+<h2 id="inputs">Input channels</h2>
+<p class="note">Stereo strips use separate L/R rows. “Unpatched” means no source assigned to that channel in this saved scene.</p>
+<p class="note">The stage snake column uses snake/port notation: <strong>Snake 3/6</strong> means port 6 on Snake 3. Each snake is numbered 1–8. A dash means the channel has no SLink source.</p>
+<table><caption>48 channels · 41 patched</caption><thead><tr><th scope="col">Channel</th><th scope="col">Label</th><th scope="col">Saved source</th><th scope="col">Stage snake</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Ip1</td><td>Unpatched</td><td>—</td></tr>
+<tr><th scope="row">2</th><td>Name withheld</td><td>Local 7</td><td>—</td></tr>
+<tr><th scope="row">3</th><td>Drums</td><td>SLink 1</td><td>Snake 1/1</td></tr>
+<tr><th scope="row">4</th><td>CLK</td><td>Local 1</td><td>—</td></tr>
+<tr><th scope="row">5</th><td>TRX</td><td>Local 2</td><td>—</td></tr>
+<tr><th scope="row">6</th><td>Purple</td><td>Local 3</td><td>—</td></tr>
+<tr><th scope="row">7</th><td>Aqua</td><td>Local 4</td><td>—</td></tr>
+<tr><th scope="row">8</th><td>Maroon</td><td>Local 5</td><td>—</td></tr>
+<tr><th scope="row">9</th><td>HW1</td><td>Local 6</td><td>—</td></tr>
+<tr><th scope="row">10</th><td>Lead</td><td>SLink 22</td><td>Snake 3/6</td></tr>
+<tr><th scope="row">11</th><td>OrganL</td><td>Local 22</td><td>—</td></tr>
+<tr><th scope="row">12</th><td>OrganC</td><td>Local 23</td><td>—</td></tr>
+<tr><th scope="row">13</th><td>OrganR</td><td>Local 24</td><td>—</td></tr>
+<tr><th scope="row">14</th><td>Black</td><td>Local 8</td><td>—</td></tr>
+<tr><th scope="row">15</th><td>Red</td><td>Local 9</td><td>—</td></tr>
+<tr><th scope="row">16</th><td>Orange</td><td>Local 10</td><td>—</td></tr>
+<tr><th scope="row">17</th><td>Yellow</td><td>Local 11</td><td>—</td></tr>
+<tr><th scope="row">18</th><td>Green</td><td>Local 12</td><td>—</td></tr>
+<tr><th scope="row">19</th><td>Blue</td><td>Local 13</td><td>—</td></tr>
+<tr><th scope="row">20</th><td>Grey</td><td>Local 14</td><td>—</td></tr>
+<tr><th scope="row">21</th><td>White</td><td>Local 15</td><td>—</td></tr>
+<tr><th scope="row">22</th><td>ProPr</td><td>Local 21</td><td>—</td></tr>
+<tr><th scope="row">23</th><td>Mac (L)</td><td>I/O Port 1</td><td>—</td></tr>
+<tr><th scope="row">24</th><td>Mac (R)</td><td>I/O Port 2</td><td>—</td></tr>
+<tr><th scope="row">25</th><td>CD 1</td><td>Local 17</td><td>—</td></tr>
+<tr><th scope="row">26</th><td>Ip26</td><td>Local 18</td><td>—</td></tr>
+<tr><th scope="row">27</th><td>CD 2</td><td>Local 19</td><td>—</td></tr>
+<tr><th scope="row">28</th><td>Ip28</td><td>Local 20</td><td>—</td></tr>
+<tr><th scope="row">29</th><td>Bass</td><td>SLink 13</td><td>Snake 2/5</td></tr>
+<tr><th scope="row">30</th><td>Gut1</td><td>SLink 2</td><td>Snake 1/2</td></tr>
+<tr><th scope="row">31</th><td>Gut2</td><td>SLink 5</td><td>Snake 1/5</td></tr>
+<tr><th scope="row">32</th><td>PnoLo</td><td>SLink 14</td><td>Snake 2/6</td></tr>
+<tr><th scope="row">33</th><td>PnoHi</td><td>SLink 15</td><td>Snake 2/7</td></tr>
+<tr><th scope="row">34</th><td>Gut5</td><td>Unpatched</td><td>—</td></tr>
+<tr><th scope="row">35</th><td>Gut3</td><td>Unpatched</td><td>—</td></tr>
+<tr><th scope="row">36</th><td>Gut4</td><td>SLink 16</td><td>Snake 2/8</td></tr>
+<tr><th scope="row">37</th><td>Keys</td><td>SLink 23</td><td>Snake 3/7</td></tr>
+<tr><th scope="row">38</th><td>ChoirL</td><td>SLink 11</td><td>Snake 2/3</td></tr>
+<tr><th scope="row">39</th><td>ChoirC</td><td>SLink 17</td><td>Snake 3/1</td></tr>
+<tr><th scope="row">40</th><td>ChoirR</td><td>SLink 18</td><td>Snake 3/2</td></tr>
+<tr><th scope="row">41</th><td>ST1</td><td>Unpatched</td><td>—</td></tr>
+<tr><th scope="row">42</th><td>Ip42</td><td>Unpatched</td><td>—</td></tr>
+<tr><th scope="row">43</th><td>ST2</td><td>Unpatched</td><td>—</td></tr>
+<tr><th scope="row">44</th><td>Ip44</td><td>Unpatched</td><td>—</td></tr>
+<tr><th scope="row">45</th><td>AudL</td><td>SLink 8</td><td>Snake 1/8</td></tr>
+<tr><th scope="row">46</th><td>AudR</td><td>SLink 24</td><td>Snake 3/8</td></tr>
+<tr><th scope="row">47</th><td>USB (L)</td><td>USB 1</td><td>—</td></tr>
+<tr><th scope="row">48</th><td>USB (R)</td><td>USB 2</td><td>—</td></tr>
+</tbody></table>
+</section>
+<section aria-labelledby="outputs">
+<h2 id="outputs">Output assignments</h2>
+<p class="note">119 saved assignments. Unassigned output points are not listed. A direct out comes from a processing channel; a tie line patches an input socket to an output without using a processing channel.</p>
+<section id="local" aria-label="Local outputs"><table><caption>Local · 12 assigned</caption><thead><tr><th scope="col">Socket</th><th scope="col">Saved source</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Mon A</td><td>Mix</td></tr>
+<tr><th scope="row">2</th><td>Mon B</td><td>Mix</td></tr>
+<tr><th scope="row">3</th><td>Aux 3 (L)</td><td>Mix</td></tr>
+<tr><th scope="row">4</th><td>OrgIE</td><td>Mix</td></tr>
+<tr><th scope="row">5</th><td>YellIE</td><td>Mix</td></tr>
+<tr><th scope="row">7</th><td>GryIE</td><td>Mix</td></tr>
+<tr><th scope="row">9</th><td>CD Out (L)</td><td>Mix</td></tr>
+<tr><th scope="row">10</th><td>CD Out (R)</td><td>Mix</td></tr>
+<tr><th scope="row">12</th><td>HEARIN</td><td>Mix</td></tr>
+<tr><th scope="row">14</th><td>LOBBY</td><td>Mix</td></tr>
+<tr><th scope="row">AES L</th><td>Main L/R (L)</td><td>Mix</td></tr>
+<tr><th scope="row">AES R</th><td>Main L/R (R)</td><td>Mix</td></tr>
+</tbody></table></section>
+<section id="slink" aria-label="SLink outputs"><table><caption>SLink · 10 assigned</caption><thead><tr><th scope="col">Socket</th><th scope="col">Saved source</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Aux 3 (L)</td><td>Mix</td></tr>
+<tr><th scope="row">2</th><td>OrgIE</td><td>Mix</td></tr>
+<tr><th scope="row">3</th><td>YellIE</td><td>Mix</td></tr>
+<tr><th scope="row">4</th><td>GryIE</td><td>Mix</td></tr>
+<tr><th scope="row">5</th><td>GrenIE</td><td>Mix</td></tr>
+<tr><th scope="row">6</th><td>BlkIE</td><td>Mix</td></tr>
+<tr><th scope="row">9</th><td>Main L/R (L)</td><td>Mix</td></tr>
+<tr><th scope="row">10</th><td>Main L/R (R)</td><td>Mix</td></tr>
+<tr><th scope="row">11</th><td>Main L/R (L)</td><td>Mix</td></tr>
+<tr><th scope="row">12</th><td>Main L/R (R)</td><td>Mix</td></tr>
+</tbody></table></section>
+<section id="me" aria-label="ME outputs"><table><caption>ME · 35 assigned</caption><thead><tr><th scope="col">Socket</th><th scope="col">Saved source</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Ch 4 · CLK</td><td>Direct out</td></tr>
+<tr><th scope="row">2</th><td>Ch 5 · TRX</td><td>Direct out</td></tr>
+<tr><th scope="row">3</th><td>Ch 3 · Drums</td><td>Direct out</td></tr>
+<tr><th scope="row">4</th><td>Ch 29 · Bass</td><td>Direct out</td></tr>
+<tr><th scope="row">5</th><td>Ch 30 · Gut1</td><td>Direct out</td></tr>
+<tr><th scope="row">6</th><td>Ch 31 · Gut2</td><td>Direct out</td></tr>
+<tr><th scope="row">7</th><td>Ch 35 · Gut3</td><td>Direct out</td></tr>
+<tr><th scope="row">8</th><td>Ch 36 · Gut4</td><td>Direct out</td></tr>
+<tr><th scope="row">9</th><td>Ch 32 · PnoLo</td><td>Direct out</td></tr>
+<tr><th scope="row">10</th><td>Ch 33 · PnoHi</td><td>Direct out</td></tr>
+<tr><th scope="row">11</th><td>Ch 15 · Red</td><td>Direct out</td></tr>
+<tr><th scope="row">12</th><td>Ch 16 · Orange</td><td>Direct out</td></tr>
+<tr><th scope="row">13</th><td>Ch 17 · Yellow</td><td>Direct out</td></tr>
+<tr><th scope="row">14</th><td>Ch 18 · Green</td><td>Direct out</td></tr>
+<tr><th scope="row">15</th><td>Ch 19 · Blue</td><td>Direct out</td></tr>
+<tr><th scope="row">16</th><td>Ch 20 · Grey</td><td>Direct out</td></tr>
+<tr><th scope="row">17</th><td>Ch 21 · White</td><td>Direct out</td></tr>
+<tr><th scope="row">18</th><td>Ch 14 · Black</td><td>Direct out</td></tr>
+<tr><th scope="row">19</th><td>Ch 2</td><td>Direct out</td></tr>
+<tr><th scope="row">20</th><td>Ch 1</td><td>Direct out</td></tr>
+<tr><th scope="row">21</th><td>Ch 9 · HW1</td><td>Direct out</td></tr>
+<tr><th scope="row">22</th><td>Ch 11 · OrganL</td><td>Direct out</td></tr>
+<tr><th scope="row">23</th><td>Ch 12 · OrganC</td><td>Direct out</td></tr>
+<tr><th scope="row">24</th><td>Ch 13 · OrganR</td><td>Direct out</td></tr>
+<tr><th scope="row">25</th><td>Ch 38 · ChoirL</td><td>Direct out</td></tr>
+<tr><th scope="row">26</th><td>Ch 39 · ChoirC</td><td>Direct out</td></tr>
+<tr><th scope="row">27</th><td>Ch 40 · ChoirR</td><td>Direct out</td></tr>
+<tr><th scope="row">28</th><td>Ch 34 · Gut5</td><td>Direct out</td></tr>
+<tr><th scope="row">29</th><td>Main L/R (R)</td><td>Mix</td></tr>
+<tr><th scope="row">30</th><td>Ch 37 · Keys</td><td>Direct out</td></tr>
+<tr><th scope="row">31</th><td>Ch 10 · Lead</td><td>Direct out</td></tr>
+<tr><th scope="row">32</th><td>Talkback</td><td>Talkback</td></tr>
+<tr><th scope="row">38</th><td>TV (L)</td><td>Mix</td></tr>
+<tr><th scope="row">39</th><td>TV (R)</td><td>Mix</td></tr>
+<tr><th scope="row">40</th><td>Mon A</td><td>Mix</td></tr>
+</tbody></table></section>
+<section id="usb" aria-label="USB outputs"><table><caption>USB · 30 assigned</caption><thead><tr><th scope="col">Socket</th><th scope="col">Saved source</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Main L/R (L)</td><td>Mix</td></tr>
+<tr><th scope="row">2</th><td>Main L/R (R)</td><td>Mix</td></tr>
+<tr><th scope="row">3</th><td>Ch 32 · PnoLo</td><td>Direct out</td></tr>
+<tr><th scope="row">4</th><td>Ch 33 · PnoHi</td><td>Direct out</td></tr>
+<tr><th scope="row">5</th><td>Ch 11 · OrganL</td><td>Direct out</td></tr>
+<tr><th scope="row">6</th><td>Ch 12 · OrganC</td><td>Direct out</td></tr>
+<tr><th scope="row">7</th><td>Ch 13 · OrganR</td><td>Direct out</td></tr>
+<tr><th scope="row">8</th><td>Local 8</td><td>Tie line</td></tr>
+<tr><th scope="row">9</th><td>Local 9</td><td>Tie line</td></tr>
+<tr><th scope="row">10</th><td>Local 10</td><td>Tie line</td></tr>
+<tr><th scope="row">11</th><td>Local 11</td><td>Tie line</td></tr>
+<tr><th scope="row">12</th><td>Local 12</td><td>Tie line</td></tr>
+<tr><th scope="row">13</th><td>Local 13</td><td>Tie line</td></tr>
+<tr><th scope="row">14</th><td>Local 14</td><td>Tie line</td></tr>
+<tr><th scope="row">15</th><td>Local 15</td><td>Tie line</td></tr>
+<tr><th scope="row">16</th><td>Local 16</td><td>Tie line</td></tr>
+<tr><th scope="row">17</th><td>Local 17</td><td>Tie line</td></tr>
+<tr><th scope="row">18</th><td>Local 18</td><td>Tie line</td></tr>
+<tr><th scope="row">19</th><td>Local 19</td><td>Tie line</td></tr>
+<tr><th scope="row">20</th><td>Local 20</td><td>Tie line</td></tr>
+<tr><th scope="row">21</th><td>Local 21</td><td>Tie line</td></tr>
+<tr><th scope="row">22</th><td>Local 22</td><td>Tie line</td></tr>
+<tr><th scope="row">23</th><td>Local 23</td><td>Tie line</td></tr>
+<tr><th scope="row">24</th><td>Local 24</td><td>Tie line</td></tr>
+<tr><th scope="row">25</th><td>Local ST1L</td><td>Tie line</td></tr>
+<tr><th scope="row">26</th><td>Local ST1R</td><td>Tie line</td></tr>
+<tr><th scope="row">27</th><td>Local ST2L</td><td>Tie line</td></tr>
+<tr><th scope="row">28</th><td>Local ST2R</td><td>Tie line</td></tr>
+<tr><th scope="row">29</th><td>Local ST3L</td><td>Tie line</td></tr>
+<tr><th scope="row">30</th><td>Local ST3R</td><td>Tie line</td></tr>
+</tbody></table></section>
+<section id="io-port" aria-label="I/O Port outputs"><p class="note">The operator reports using this feed for multitrack recording on a Mac. The SQ patch screen identifies the I/O Port as Dante, but the Dante subscriptions and recording-app input assignments on the Mac have not been verified. This table shows SQ send channels, not Mac track numbers.</p><table><caption>I/O Port · 32 assigned</caption><thead><tr><th scope="col">Socket</th><th scope="col">Saved source</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Ch 1</td><td>Direct out</td></tr>
+<tr><th scope="row">2</th><td>Ch 2</td><td>Direct out</td></tr>
+<tr><th scope="row">3</th><td>Ch 3 · Drums</td><td>Direct out</td></tr>
+<tr><th scope="row">4</th><td>Ch 4 · CLK</td><td>Direct out</td></tr>
+<tr><th scope="row">5</th><td>Ch 5 · TRX</td><td>Direct out</td></tr>
+<tr><th scope="row">6</th><td>Ch 35 · Gut3</td><td>Direct out</td></tr>
+<tr><th scope="row">7</th><td>Ch 36 · Gut4</td><td>Direct out</td></tr>
+<tr><th scope="row">8</th><td>Ch 37 · Keys</td><td>Direct out</td></tr>
+<tr><th scope="row">9</th><td>Ch 9 · HW1</td><td>Direct out</td></tr>
+<tr><th scope="row">10</th><td>Ch 10 · Lead</td><td>Direct out</td></tr>
+<tr><th scope="row">11</th><td>Ch 11 · OrganL</td><td>Direct out</td></tr>
+<tr><th scope="row">12</th><td>Ch 12 · OrganC</td><td>Direct out</td></tr>
+<tr><th scope="row">13</th><td>Ch 13 · OrganR</td><td>Direct out</td></tr>
+<tr><th scope="row">14</th><td>Ch 14 · Black</td><td>Direct out</td></tr>
+<tr><th scope="row">15</th><td>Ch 15 · Red</td><td>Direct out</td></tr>
+<tr><th scope="row">16</th><td>Ch 16 · Orange</td><td>Direct out</td></tr>
+<tr><th scope="row">17</th><td>Ch 17 · Yellow</td><td>Direct out</td></tr>
+<tr><th scope="row">18</th><td>Ch 18 · Green</td><td>Direct out</td></tr>
+<tr><th scope="row">19</th><td>Ch 19 · Blue</td><td>Direct out</td></tr>
+<tr><th scope="row">20</th><td>Ch 20 · Grey</td><td>Direct out</td></tr>
+<tr><th scope="row">21</th><td>Ch 21 · White</td><td>Direct out</td></tr>
+<tr><th scope="row">22</th><td>Ch 22 · ProPr</td><td>Direct out</td></tr>
+<tr><th scope="row">23</th><td>Ch 23 · Mac (L)</td><td>Direct out</td></tr>
+<tr><th scope="row">24</th><td>Ch 23 · Mac (R)</td><td>Direct out</td></tr>
+<tr><th scope="row">25</th><td>Ch 38 · ChoirL</td><td>Direct out</td></tr>
+<tr><th scope="row">26</th><td>Ch 39 · ChoirC</td><td>Direct out</td></tr>
+<tr><th scope="row">27</th><td>Ch 40 · ChoirR</td><td>Direct out</td></tr>
+<tr><th scope="row">28</th><td>Ch 32 · PnoLo</td><td>Direct out</td></tr>
+<tr><th scope="row">29</th><td>Ch 33 · PnoHi</td><td>Direct out</td></tr>
+<tr><th scope="row">30</th><td>Ch 30 · Gut1</td><td>Direct out</td></tr>
+<tr><th scope="row">31</th><td>Ch 31 · Gut2</td><td>Direct out</td></tr>
+<tr><th scope="row">32</th><td>Ch 29 · Bass</td><td>Direct out</td></tr>
+</tbody></table></section>
+</section>
+<footer><a href="index.html">Back to the documentation index</a></footer>
+</main>
+<script>
+const form = document.getElementById('filter'), query = document.getElementById('query');
+const rows = Array.from(document.querySelectorAll('tbody tr'), row => {
+  const section = row.closest('section');
+  return [row, [section.getAttribute('aria-label') || 'Input channel', ...Array.from(row.cells, cell => cell.textContent)].join(' ').toLowerCase()];
+});
+function filterRows() {
+  const textQuery = query.value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const terms = textQuery.match(/snake [0-9]+(?:[/][0-9]+)?|\S+/g) || [];
+  let count = 0;
+  for (const [row, text] of rows) {
+    row.hidden = !terms.every(term => text.includes(term));
+    if (!row.hidden) count++;
+  }
+  document.getElementById('filter-status').textContent = terms.length ? `${count} matching rows` : '';
+}
+form.addEventListener('submit', event => event.preventDefault());
+query.addEventListener('input', filterRows);
+form.hidden = false;
+filterRows();
+</script>
+</body>
+</html>

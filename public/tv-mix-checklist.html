@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A rehearsal checklist for comparing and troubleshooting the SQ-6 TV mix.">
+<title>TV mix: why it sounds different and what to check · FBC Tech</title>
+<style>
+:root{color-scheme:dark;font:16px/1.65 system-ui,sans-serif;background:#08101d;color:#eaf2fc;--accent:#67e8f9;--muted:#adbed4;--line:#31435c}
+*{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 2rem,52rem);margin-inline:auto}.top{border-bottom:1px solid var(--line)}.top .wrap{min-height:3.75rem;display:flex;align-items:center;gap:.85rem}.brand{font-weight:800;letter-spacing:.05em}.site{font-size:.875rem;color:var(--muted);padding-left:.85rem;border-left:1px solid var(--line)}
+main{padding-block:clamp(1.5rem,5vw,3.5rem) 3rem}.actions{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:1.25rem}.actions a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid #eaf2fc;outline-offset:3px}
+.label{margin:0;color:var(--accent);font:700 .75rem/1.45 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(2rem,5.5vw,3.75rem);line-height:1.08;letter-spacing:-.04em;margin:.5rem 0 1rem}h2{margin:0 0 .75rem;font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.25}section{margin-top:2rem}p{margin:0 0 1rem}.status{background:#101c2f;border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem}ul,ol{padding-inline-start:1.65rem}li+li{margin-top:.85rem}li::marker{color:var(--accent);font-weight:700}code{background:#16243a;border-radius:4px;padding:.1em .25em;font-size:.93em}.sources{padding-left:0;list-style:none;overflow-wrap:anywhere}.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;padding:1rem 0 1.5rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">FBC TECH</span><span class="site">FBC Andalusia</span></div></header>
+<main class="wrap">
+<nav class="actions" aria-label="Document navigation">
+<a href="./">← Documentation index</a>
+<a href="tv-mix-checklist.md">View Markdown</a>
+</nav>
+<article>
+<header>
+<p class="label">Rehearsal checklist</p>
+<h1>TV mix: why it sounds different and what to check</h1>
+<p class="status"><strong>Status: Investigating.</strong> This is a rehearsal checklist for the weekly <code>FBC 10:30</code> scene on the SQ-6, based on the December 21, 2026 offline snapshot and operator observations. No mixer settings were changed. The cause has not yet been confirmed by listening tests.</p>
+</header>
+<section aria-labelledby="what-we-know">
+<h2 id="what-we-know">What we know</h2>
+<ul>
+<li><strong>Aux 9 <code>TV</code> is its own stereo mix</strong>, not a copy of Main L/R. It has independent sends and panning. The saved patch is <strong>ME 38 Left / ME 39 Right</strong>. The TV-room ME-1 selects <code>TV</code> and recognizes it as a stereo channel; the operator confirms that part works. The current destinations are Facebook and YouTube, not the local TV station.</li>
+<li><strong>The TV bus compressor is on; Main L/R’s is bypassed.</strong> TV is set to <strong>4:1</strong>, <strong>−9 dB threshold</strong>, <strong>4.60 ms attack</strong>, <strong>184 ms release</strong>, and <strong>0 dB makeup gain</strong>. This can flatten musical peaks or make the whole mix dip when a loud source drives it. The saved settings tell us what it <em>can</em> do, not how much gain reduction actually happens during a service. The team recalls that compression was useful for the former local TV feed; that history does not establish a need to keep the same settings online.</li>
+<li><strong>The bus EQ doesn’t show a tonal difference here.</strong> TV’s parametric and graphic EQ are flat; Main L/R’s parametric EQ is flat and its graphic EQ is bypassed. TV has <strong>110.14 ms</strong> of delay; leave it alone for the listening test and verify lip sync separately.</li>
+<li><strong>The audience mics are not the lead suspect.</strong> The issue predates the new mics by years, and the symptom is not excess room sound. Their current sends are different (both centered in TV; <code>AudL</code> post-fader and <code>AudR</code> pre-fader), but leave them unchanged during the first test.</li>
+</ul>
+</section>
+<section aria-labelledby="platform-compression">
+<h2 id="platform-compression">Do Facebook and YouTube need compression?</h2>
+<p><strong>No dedicated bus compressor is required.</strong> YouTube Live’s encoder guide and Meta’s Facebook Live requirements specify audio encoding settings, not mixer dynamics settings.<a href="#source-1">[1]</a><a href="#source-2">[2]</a> AAC encoding is data compression; it is not the same as using a compressor to turn down loud parts of the mix. Sound that is already balanced and has enough headroom can go to the encoder without a bus compressor. The trade-off is that some gentle compression can help listeners follow speech and music on small speakers if the levels vary too much. Don’t use heavy compression to make up for an uneven mix or gain staging.</p>
+<p>A peak limiter is a different tool: use it only if needed to catch rare peaks, placed before the point that could clip. It cannot repair a clipped input or an overloaded analog feed. Don’t assume either platform will repair clipping or make quiet speech intelligible. Use the encoder’s platform-specific guidance rather than chasing a single loudness number as a requirement.<a href="#source-1">[1]</a><a href="#source-2">[2]</a></p>
+</section>
+<section aria-labelledby="rehearsal-checklist">
+<h2 id="rehearsal-checklist">Rehearsal checklist — in order</h2>
+<ol>
+<li><strong>Capture a baseline.</strong> Outside service, save or document the current Aux 9 processing so it is easy to restore. Record the same passage with quiet speech, normal speech, and loud music. Note what sounds wrong (for example, flat transients, music dipping behind speech, or a source that is too quiet). Monitor the SQ’s Aux 9 after bus processing, not an individual input’s PFL. Compare to Main L/R on the same headphones at similar loudness; don’t compare headphones to the sanctuary PA.</li>
+<li><strong>A/B only the TV compressor.</strong> Watch Aux 9 gain reduction during the baseline. Then bypass only that compressor and repeat the same material, ideally using repeatable playback through the same inputs. Leave sends, EQ, delay, ME-1, and encoder settings alone. Record both passes and level-match the recordings for listening, not by pushing the input into clipping. If the bypass sounds more natural and the peaks stay clean, leaving it off is a valid option. If the meter shows little or no gain reduction during the symptom and bypass doesn’t help, move on rather than guessing at new settings.</li>
+<li><strong>Check gain and processing along the broadcast path.</strong> Compare SQ Aux 9 → ME-1 output → local encoder recording → platform playback. The ME-1 stereo selection is already confirmed; don’t re-patch it as a first step. Check ME-1 master EQ/limiter activity, the output-to-input level match (line input where appropriate), encoder meters for both channels, and any automatic gain, noise suppression, limiter, or duplicate audio source. If it changes only after the SQ, isolate that stage before touching Aux 9 again.</li>
+<li><strong>If the difference is already in Aux 9 and bypass didn’t fix it, compare the sends.</strong> Start with speech, lead vocals, instruments, and FX returns. Check assignment, send level, pan, and pre/post one source at a time. A pre-fader TV send won’t follow a house-fader ride; a post-fader send still has its own offset. Don’t try to copy the house faders blindly: the PA mix does not have to supply all of the acoustic sound already in the sanctuary, but the stream does.</li>
+<li><strong>Keep dynamics only if the test shows a benefit.</strong> If bypass sounds natural but levels vary too much after fixing the balance, try gentle bus compression. Start around <strong>2:1</strong> and adjust the threshold using the gain-reduction meter so that it takes off only <strong>1–3 dB on louder passages</strong>, rather than staying engaged on ordinary speech. Level-match against bypass again. If peaks are the only issue, first make sure the entire path has headroom; separately audition a limiter that acts only on occasional peaks.</li>
+<li><strong>Check both destinations and write down the result.</strong> Review a local recording plus a non-public platform test where available; Meta provides a test option, and YouTube recommends testing with representative audio and movement.<a href="#source-1">[1]</a><a href="#source-3">[3]</a> Listen on headphones and a phone, confirm intelligible speech, clean musical peaks, stable stereo, and lip sync. Record the gain reduction with processing on, where the sound first changed, and the setting that won. Restore the baseline if the result is inconclusive; don’t save a change into the weekly scene until it’s verified.</li>
+</ol>
+</section>
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="sources" role="list">
+<li id="source-1">[1] <a href="https://support.google.com/youtube/answer/2853702?hl=en-See">https://support.google.com/youtube/answer/2853702?hl=en-See</a> — YouTube Help: Choose live encoder settings, bitrates, and resolutions</li>
+<li id="source-2">[2] <a href="https://www.facebook.com/business/help/162540111070395/?id=1123223941353904">https://www.facebook.com/business/help/162540111070395/?id=1123223941353904</a> — Meta Business Help Center: Requirements for Facebook Live videos</li>
+<li id="source-3">[3] <a href="https://www.facebook.com/business/help/1680276075344587">https://www.facebook.com/business/help/1680276075344587</a> — Meta Business Help Center: Troubleshoot Live video</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="wrap foot">FBC Andalusia · Technical team</footer>
+</body>
+</html>
