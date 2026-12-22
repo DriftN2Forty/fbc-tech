@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBC Tech · Container layout</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#08101d;color:#eaf2fc}*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;padding:clamp(16px,4vw,42px)}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:.2em 0}p{margin:.4em 0}.eyebrow{color:#67e8f9;letter-spacing:.16em;font-size:.8rem;font-weight:750}.muted{color:#adbed4}.map{margin:24px 0 0;border:1px solid #31435c;border-radius:14px;overflow-x:auto;background:#0b1424}svg{display:block;width:100%;min-width:730px}svg text{fill:#eaf2fc}.tag{font-size:12px;letter-spacing:1.4px;font-weight:750}.title{font-size:19px;font-weight:750}.sub{font-size:14px;fill:#bccde1}.mono{font-family:ui-monospace,monospace}.legend{display:flex;flex-wrap:wrap;gap:10px 23px;padding:12px 16px;border-top:1px solid #31435c;font-size:.86rem}.legend b{margin-right:5px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}article{border:1px solid #31435c;border-radius:12px;background:#101c2f;padding:15px}h2{font-size:1rem;margin:0 0 .45em}code{overflow-wrap:anywhere;color:#e1d6ff}footer{margin-top:18px;font-size:.85rem}
+</style>
+<main>
+<header><p class="eyebrow">FBC TECH / DEPLOYMENT MAP</p><h1>Containers, networks &amp; storage</h1><p class="muted">Discord reaches Hermes over a bot-initiated connection. Docker runs three FBC services and mounts configuration and project files separately.</p></header>
+<figure class="map">
+<svg viewBox="0 0 1040 614" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="map-title">FBC Tech Docker topology</title><desc id="map-desc">Docker Desktop on Windows runs Hermes and cloudflared on the agent bridge, and nginx and cloudflared on the files bridge. Hermes connects outbound to Discord. Cloudflared connects outbound to Cloudflare. Hermes mounts a named volume and the Windows workspace. Nginx mounts only the public project folder as its document root.</desc>
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#1a293f" stroke-width=".6"/></pattern>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#67e8f9" d="M0 0L10 5 0 10z"/></marker>
+<marker id="mount" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#c4a6ff" d="M0 0L10 5 0 10z"/></marker>
+</defs>
+<rect width="1040" height="614" fill="url(#grid)"/>
+<rect x="20" y="166" width="1000" height="428" rx="14" fill="#0c1728" stroke="#657792"/>
+<text x="40" y="191" class="tag">WINDOWS HOST · DOCKER DESKTOP</text>
+<rect x="45" y="215" width="525" height="182" rx="10" fill="#0a2630" stroke="#2cabbc" stroke-dasharray="7 4"/>
+<rect x="473" y="244" width="522" height="175" rx="10" fill="#2a241b" fill-opacity=".82" stroke="#d99c45" stroke-dasharray="7 4"/>
+<text x="62" y="238" class="tag" style="fill:#8cf0fb">AGENT BRIDGE · fbc-hermes_agent</text>
+<text x="62" y="259" class="sub mono">172.31.247.0/28</text>
+<text x="638" y="269" class="tag" style="fill:#ffd48d">FILES BRIDGE · fbc-hermes_files</text>
+<text x="638" y="290" class="sub mono">172.19.0.0/16</text>
+<g stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#out)"><path d="M201 282V91"/><path d="M520 304V116Q520 104 532 104H714Q726 104 726 92"/></g>
+<g stroke="#c4a6ff" stroke-width="2.4" stroke-dasharray="5 4" fill="none" marker-end="url(#mount)"><path d="M194 480V364"/><path d="M525 480V443H325V364"/><path d="M830 480V391"/></g>
+<g><rect x="74" y="28" width="254" height="63" rx="8" fill="#18263a" stroke="#93a7c0"/><text x="201" y="53" class="title" text-anchor="middle">Discord</text><text x="201" y="75" class="sub" text-anchor="middle">Bot gateway and API</text>
+<rect x="600" y="28" width="252" height="63" rx="8" fill="#18263a" stroke="#93a7c0"/><text x="726" y="53" class="title" text-anchor="middle">Cloudflare</text><text x="726" y="75" class="sub" text-anchor="middle">Tunnel edge</text>
+<text x="217" y="143" class="sub">Outbound WSS / HTTPS</text><text x="535" y="143" class="sub">Outbound tunnel</text>
+</g>
+<g><rect x="64" y="282" width="294" height="82" rx="8" fill="#10333a" stroke="#67e8f9"/><text x="81" y="310" class="title">fbc-tech · Hermes</text><text x="81" y="333" class="sub mono">172.31.247.2 · web :9120</text><text x="81" y="352" class="sub">Discord bot + web app</text>
+<rect x="405" y="304" width="230" height="74" rx="8" fill="#1c2b42" stroke="#9cb3d1"/><text x="421" y="331" class="title">cloudflared</text><text x="421" y="354" class="sub">On both bridges · no host port</text>
+<rect x="693" y="309" width="283" height="82" rx="8" fill="#3c2b1a" stroke="#ffc56d"/><text x="710" y="337" class="title">nginx · static</text><text x="710" y="360" class="sub mono">172.19.0.2 · HTTP :8080</text><text x="710" y="379" class="sub">Serves the public folder</text></g>
+<g><rect x="45" y="480" width="298" height="94" rx="8" fill="#221a38" stroke="#c4a6ff"/><text x="61" y="504" class="tag" style="fill:#dfceff">NAMED VOLUME · READ / WRITE</text><text x="61" y="529" class="title mono">fbc-tech-data</text><text x="61" y="553" class="sub mono">→ /opt/data</text>
+<rect x="371" y="480" width="300" height="94" rx="8" fill="#221a38" stroke="#c4a6ff"/><text x="387" y="504" class="tag" style="fill:#dfceff">WINDOWS BIND · READ / WRITE</text><text x="387" y="529" class="title">Project folder</text><text x="387" y="553" class="sub mono">→ /workspace/fbc-tech</text>
+<rect x="697" y="480" width="298" height="94" rx="8" fill="#221a38" stroke="#c4a6ff"/><text x="713" y="504" class="tag" style="fill:#dfceff">WINDOWS BIND · READ ONLY</text><text x="713" y="529" class="title">Project’s public/ subfolder</text><text x="713" y="553" class="sub mono">→ /usr/share/nginx/html</text></g>
+</svg>
+<figcaption class="legend"><span><b style="color:#67e8f9">→</b> Outbound connection</span><span><b style="color:#c4a6ff">⇢</b> Storage mount into a container</span><span>Dashed boxes: Docker bridge networks</span></figcaption>
+</figure>
+<section class="cards" aria-label="Operator notes">
+<article><h2>Where Discord access is stored</h2><p><code>DISCORD_ALLOWED_USERS</code> is set in <code>/opt/data/.env</code> per the operator. That file and <code>config.yaml</code> live in the named volume, not in the image or the Windows project folder. The volume survives container replacement when reattached.</p></article>
+<article><h2>What is reachable from the host</h2><p>Hermes: <code>127.0.0.1:19120 → 9120</code>.<br>Static site: <code>127.0.0.1:18080 → 8080</code>.</p><p>Both published ports bind to host loopback only. Discord does not use either port. Cloudflare hostname-to-origin rules were not checked.</p></article>
+<article><h2>What nginx can see</h2><p>The project bind starts at <code>D:\Projects\fbc-andy\fbc-tech</code>. nginx gets only the <code>public/</code> subtree as a read-only document root, not the parent project or Hermes volume. Hermes currently mounts the whole project read/write, including <code>public/</code>; nginx’s read-only mount does not restrict Hermes.</p></article>
+</section>
+<footer class="muted">Internal reference · Docker topology and port mappings verified on the host. Service configuration and tunnel credential mounts are omitted from the diagram.</footer>
+</main>
+</html>
