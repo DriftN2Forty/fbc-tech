@@ -1,6 +1,6 @@
 # Photo and video index
 
-71 photos and one video, grouped by subject. Original camera filenames and capture dates are retained here for cross-reference. Dates are from image EXIF or video metadata; they describe when the evidence was captured. See the [equipment inventory](../docs/equipment.md) for model identifications and connection notes.
+101 photos and one video, grouped by subject. Source filenames and capture dates are retained here for cross-reference. Dates are from image EXIF or video metadata; they describe when the evidence was captured. See the [equipment inventory](../docs/equipment.md) for model identifications and connection notes.
 
 The media files are excluded from Git. Links to photos and video in this project require a local copy of the collection in this folder.
 
@@ -80,6 +80,19 @@ The media files are excluded from Git. Links to photos and video in this project
 | `IMG_8897.JPEG` | 2026-12-13 | [Sennheiser ASA 214 model detail](wireless/sennheiser-asa-214-model-detail.jpg) |
 | `IMG_8898.JPEG` | 2026-12-13 | [Sennheiser G4 Pink and Purple controls](wireless/sennheiser-g4-pink-and-purple-controls.jpg) |
 | `IMG_8899.JPEG` | 2026-12-13 | [Shure P3T G20 band labels and antenna mounts](wireless/shure-p3t-g20-band-and-antenna-mounts.jpg) |
+| `Blue, White (1).JPEG` | 2026-12-21 | [Blue and White receiver displays](wireless/ew-100-g3-blue-white-front.jpg) |
+| `Blue, White (2).JPEG` | 2026-12-21 | [Blue and White rear labels](wireless/ew-100-g3-blue-white-rear.jpg) |
+| `EW 100 G3 Antenna Splitter.JPEG` | 2026-12-21 | [G3 section ASA 1 antenna splitter](wireless/ew-100-g3-asa-1-splitter.jpg) |
+| `EW 100 G4 Antennta Splitter.JPEG` | 2026-12-21 | [G4 section ASA 214 antenna splitter](wireless/ew-100-g4-asa-214-splitter.jpg) |
+| `Green, Gray (1).JPEG` | 2026-12-21 | [Green and Gray receiver displays](wireless/ew-100-g3-green-gray-front.jpg) |
+| `Green, Gray (2).JPEG` | 2026-12-21 | [Green and Gray rear labels](wireless/ew-100-g3-green-gray-rear.jpg) |
+| `Kevin (1).JPEG` | 2026-12-21 | [Kevin and Black receiver displays](wireless/ew-100-g4-g3-kevin-black-front.jpg) |
+| `Kevin (2).JPEG` | 2026-12-21 | [Kevin and Black rear rack view](wireless/ew-100-g4-g3-kevin-black-rear.jpg) |
+| `Orange, Aqua, HW1 (1).JPEG` | 2026-12-21 | [Orange, Aqua and HW1 receiver displays](wireless/ew-100-g4-orange-aqua-hw1-front.jpg) |
+| `Orange, Aqua, HW1 (2).JPEG` | 2026-12-21 | [Orange, Aqua and HW1 rear labels](wireless/ew-100-g4-orange-aqua-hw1-rear.jpg) |
+| `Pink, Purple, Maroon (1).JPEG` | 2026-12-21 | [Pink, Purple and Maroon receiver displays](wireless/ew-100-g4-pink-purple-maroon-front.jpg) |
+| `Red, Yellow (1).JPEG` | 2026-12-21 | [Red and Yellow receiver displays](wireless/ew-100-g3-red-yellow-front.jpg) |
+| `Red, Yellow (2).JPEG` | 2026-12-21 | [Red and Yellow rear labels](wireless/ew-100-g3-red-yellow-rear.jpg) |
 
 ## Stage and sanctuary
 
@@ -100,3 +113,20 @@ The media files are excluded from Git. Links to photos and video in this project
 | `IMG_9038.JPEG` | 2023-01-19 | [DPA microphone mount in grand piano](stage/dpa-grand-piano-mic-mount.jpg) |
 | `IMG_9039.JPEG` | 2023-01-19 | [Two microphones inside the grand piano](stage/grand-piano-mic-placement.jpg) |
 | `IMG_9496.JPEG` | 2023-03-26 | [Williams Sound PPA T35 assistive-listening transmitter](stage/williams-sound-ppa-t35-transmitter.jpg) |
+| `DI model.JPEG` | 2026-12-21 | [Radial ProD2 model detail](stage/radial-pro-d2-model.jpg) |
+| `IMG_8964.JPEG` | 2026-12-21 | [Stage DI labeled Lead and Keys](stage/radial-pro-d2-lead-keys.jpg) |
+| `IMG_8965.JPEG` | 2026-12-21 | [Stage DI labeled Gtr 4 and Bass](stage/radial-pro-d2-gtr4-bass.jpg) |
+| `Keyboard.JPEG` | 2026-12-21 | [Stage Roland FA-08 keyboard](stage/stage-keyboard-december.jpg) |
+| `IMG_8953.JPEG` | 2026-12-21 | [ME-1 Piano](stage/me-1-piano.jpg) |
+| `IMG_8954.JPEG` | 2026-12-21 | [ME-1 with no visible use label](stage/me-1-001023740.jpg) |
+| `IMG_8956.JPEG` | 2026-12-21 | [ME-1 taped assignment label and serial](stage/me-1-001024629.jpg) |
+| `IMG_8957.JPEG` | 2026-12-21 | [ME-1 Drums](stage/me-1-drums.jpg) |
+| `IMG_8958.JPEG` | 2026-12-21 | [ME-1 Guit3](stage/me-1-guit3.jpg) |
+| `IMG_8959.JPEG` | 2026-12-21 | [ME-1 with faded use label](stage/me-1-001023045.jpg) |
+| `IMG_8960.JPEG` | 2026-12-21 | [ME-1 Keys](stage/me-1-keys.jpg) |
+| `Choir Monitor Left.JPEG` | 2026-12-21 | [Choir monitor left](stage/galaxy-audio-hs7-choir-monitor-left-december.jpg) |
+| `Choir Monitor Right.JPEG` | 2026-12-21 | [Choir monitor right](stage/galaxy-audio-hs7-choir-monitor-right-december.jpg) |
+| `Floor Speaker Left - Back.JPEG` | 2026-12-21 | [Left front-fill rear label](stage/front-fill-left-rear.jpg) |
+| `Floor Speaker Left.JPEG` | 2026-12-21 | [Left stage floor front-fill](stage/front-fill-left.jpg) |
+| `Floor Speaker Right - Back.JPEG` | 2026-12-21 | [Right front-fill rear label and sockets](stage/front-fill-right-rear.jpg) |
+| `Floor Speaker Right.JPEG` | 2026-12-21 | [Right stage floor front-fill](stage/front-fill-right.jpg) |

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBC Tech · Church audio connections</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#08101d;color:#eaf2fc;--muted:#adbed4;--border:#31435c;--solid:#67e8f9;--dash:#ffc56d}
+*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:auto;padding:clamp(16px,4vw,42px)}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:.2em 0}p{margin:.4em 0}.eyebrow{color:var(--solid);letter-spacing:.16em;font-size:.8rem;font-weight:750}.muted{color:var(--muted)}
+figure{margin:24px 0 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#0b1424}.canvas{overflow-x:auto}.canvas:focus-visible{outline:2px solid var(--solid);outline-offset:-3px}svg{display:block;width:100%;min-width:1040px}svg text{fill:#eaf2fc}.section{font:750 13px ui-monospace,monospace;letter-spacing:1.25px;fill:#8ca3bf}.tag{font-size:12px;letter-spacing:1.1px;font-weight:750;fill:#adbed4}.name{font-size:18px;font-weight:750}.detail{font-size:14px;fill:#bccde1}.wire{font-size:14px;font-weight:650;fill:var(--solid);paint-order:stroke;stroke:#0b1424;stroke-width:5;stroke-linejoin:round}.wire.check{fill:var(--dash)}.node{fill:#16243a;stroke:#647a96}.core{fill:#10333a;stroke:var(--solid);stroke-width:1.5}.flow,.pending{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.flow{stroke:var(--solid);marker-end:url(#confirmed)}.pending{stroke:var(--dash);stroke-dasharray:6 5;marker-end:url(#unverified)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 16px;border-top:1px solid var(--border);font-size:.9rem}.key{display:inline-block;width:1.6em;margin-right:.5em;vertical-align:middle;border-top:2px solid var(--solid)}.key.pending-key{border-top:2px dashed var(--dash)}.scroll-note{display:none;font-size:.875rem;padding:8px 16px;margin:0;color:var(--muted)}
+section{margin-top:20px}h2{font-size:1.15rem;margin:0 0 .55em}dl{margin:0;border:1px solid var(--border);border-radius:12px;background:#101c2f}dl>div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:4px 16px;padding:10px 15px}dl>div+div{border-top:1px solid var(--border)}dt{font-weight:700}dd{margin:0;color:#bccde1}footer{margin-top:18px;font-size:.85rem}
+.cable,.saved{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.cable{stroke:var(--solid)}.saved{stroke:#c4b5fd;marker-end:url(#patched)}.wire.saved-label{fill:#c4b5fd}.key.saved-key{border-color:#c4b5fd}.key.arrow-key::after{content:"›";float:right;margin-top:-.88em;color:inherit}a{color:var(--solid);text-underline-offset:.2em}code{overflow-wrap:anywhere}.nav{font-size:.9rem;margin-bottom:1rem}
+@media(max-width:1130px){.scroll-note{display:block}}@media(max-width:550px){dl>div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="nav"><a href="index.html">Documentation index</a></p>
+<p class="eyebrow">FBC TECH / SIGNAL FLOW</p>
+<h1>Church audio connections</h1>
+<p class="muted">Follow the Allen &amp; Heath SQ-6 from stage and booth inputs to in-ears, choir monitors, house speakers, assistive listening, and livestream. The saved patch is from the December 21, 2026 offline snapshot of <code>FBC 10:30</code>; it does not verify live settings or cables.</p>
+</header>
+<figure>
+<p class="scroll-note">Scroll sideways to see the full map. A text reference follows below.</p>
+<div class="canvas" tabindex="0" role="region" aria-label="Scrollable signal-flow diagram">
+<svg viewBox="0 0 1220 772" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="map-title">SQ-6 signal-flow map</title>
+<desc id="map-desc">The AR2412 and SQ-6 are linked through the booth and stage patch panels. Booth wireless receivers feed SQ Local inputs. The map separates reported signal routes, physical cable traces, saved console assignments and unverified links. The full text reference below gives the saved output sockets and outstanding checks for choir, in-ears, livestream, house audio and assistive listening.</desc>
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#1a293f" stroke-width=".6"/></pattern>
+<marker id="confirmed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#67e8f9" d="M0 0L10 5 0 10Z"/></marker>
+<marker id="unverified" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#ffc56d" d="M0 0L10 5 0 10Z"/></marker>
+<marker id="patched" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#c4b5fd" d="M0 0L10 5 0 10Z"/></marker>
+</defs>
+<rect width="1220" height="772" fill="url(#grid)"/>
+<text x="30" y="35" class="section">01 / SOURCES</text><text x="450" y="35" class="section">02 / STAGEBOX &amp; CONSOLE</text><text x="770" y="35" class="section">03 / OUTPUT ROUTES</text>
+<rect x="30" y="175" width="280" height="161" rx="10" fill="#0c1728" stroke="#657792"/>
+<g aria-hidden="true">
+<path class="pending" d="M170 125V175"/>
+<path class="flow" d="M310 228H370V222H450"/><path class="flow" d="M310 264H450"/><path class="flow" d="M310 300H370V296H450"/>
+<path class="cable" d="M547 314V410"/>
+<path class="flow" d="M310 447H450"/>
+<path class="cable" d="M645 222H770"/>
+<path class="flow" d="M645 461H720V381H770"/>
+<path class="saved" d="M645 491H770"/>
+<path class="cable" d="M645 270H670V454M670 468V484M670 498V601H770"/>
+<path class="flow" d="M610 542V711H770"/>
+<path class="flow" d="M970 381H1008"/><path class="flow" d="M970 491H1008"/><path class="pending" d="M970 601H1008"/>
+<path class="pending" d="M970 711H1008"/>
+</g>
+<rect class="node" x="30" y="65" width="280" height="60" rx="8"/><text x="47" y="87" class="tag">SANCTUARY</text><text x="47" y="110" class="name">Stage sources</text>
+<text x="183" y="153" class="wire check">Stage jacks to trace</text>
+<text x="47" y="201" class="tag">UNDER-STAGE ANALOG SNAKES</text>
+<circle cx="53" cy="228" r="5" fill="#f0a5c9"/><text x="67" y="233" class="detail">Snake 1 · Pink</text><text x="280" y="233" class="detail" text-anchor="end">Inputs 1–8</text>
+<circle cx="53" cy="264" r="5" fill="#83d9a6"/><text x="67" y="269" class="detail">Snake 2 · Green</text><text x="280" y="269" class="detail" text-anchor="end">Inputs 9–16</text>
+<circle cx="53" cy="300" r="5" fill="#eaf2fc"/><text x="67" y="305" class="detail">Snake 3 · White</text><text x="280" y="305" class="detail" text-anchor="end">Inputs 17–24</text>
+<rect class="node" x="30" y="410" width="280" height="74" rx="8"/><text x="47" y="434" class="tag">SOUND BOOTH</text><text x="47" y="456" class="name">Sennheiser ew 100</text><text x="47" y="475" class="detail">G3 / G4 wireless receivers</text>
+<text x="380" y="435" class="wire" text-anchor="middle">SQ Local</text>
+<rect class="core" x="450" y="192" width="195" height="122" rx="8"/><text x="468" y="217" class="tag">UNDER LEFT STAGE</text><text x="468" y="250" class="name">AR2412</text><text x="468" y="275" class="detail">Allen &amp; Heath stagebox</text><text x="468" y="296" class="detail">Analog inputs 1–24</text>
+<text x="535" y="351" class="wire" text-anchor="end">dSNAKE / SLink</text><text x="535" y="371" class="detail" text-anchor="end">DSN-001 via panels</text>
+<rect class="core" x="450" y="410" width="195" height="132" rx="8"/><text x="468" y="436" class="tag">SOUND BOOTH</text><text x="468" y="471" class="name">SQ-6</text><text x="468" y="495" class="detail">Allen &amp; Heath console</text><text x="468" y="523" class="detail">Aux 1 · Unused</text>
+<text x="707" y="207" class="wire" text-anchor="middle">Line outs 1–6</text><text x="739" y="370" class="wire" text-anchor="middle">Aux 2</text><text x="721" y="478" class="wire saved-label" text-anchor="middle">ME 38/39</text><text x="720" y="586" class="wire" text-anchor="middle">Outs 9–12</text><text x="690" y="697" class="wire" text-anchor="middle">Matrix 1 · HEARIN</text>
+<rect class="node" x="770" y="192" width="420" height="102" rx="8"/><text x="788" y="217" class="tag">UNDER LEFT STAGE · AR2412 RACK</text><text x="788" y="247" class="name">3 × Shure PSM300 P3T</text><text x="788" y="273" class="detail">Aux 3–8 on SLink 1–6 · P3T input assignments pending</text>
+<rect class="node" x="770" y="337" width="200" height="88" rx="8"/><text x="788" y="360" class="tag">SOUND BOOTH</text><text x="788" y="387" class="name">QSC USA 370</text><text x="788" y="409" class="detail">Monitor B amp</text>
+<rect class="node" x="1008" y="337" width="182" height="88" rx="8"/><text x="1024" y="360" class="tag">SANCTUARY</text><text x="1024" y="387" class="name">Choir monitors</text><text x="1024" y="409" class="detail">2 × Galaxy HS7</text>
+<rect class="node" x="770" y="447" width="200" height="88" rx="8"/><text x="788" y="470" class="tag">TV ROOM</text><text x="788" y="497" class="name">ME-1</text><text x="788" y="519" class="detail">Aux 9 · Stereo TV</text>
+<rect class="node" x="1008" y="447" width="182" height="88" rx="8"/><text x="1024" y="470" class="tag">TV ROOM</text><text x="1024" y="497" class="name">Livestream</text><text x="1024" y="519" class="detail">Facebook / YouTube</text>
+<rect class="node" x="770" y="557" width="200" height="88" rx="8"/><text x="788" y="580" class="tag">SANCTUARY</text><text x="788" y="607" class="name">2 × NEXO amps</text><text x="788" y="629" class="detail">Main L/R on SLink 9–12</text>
+<rect class="node" x="1008" y="557" width="182" height="88" rx="8"/><text x="1024" y="580" class="tag">SANCTUARY</text><text x="1024" y="607" class="name">House speakers</text><text x="1024" y="629" class="detail">Amp outputs to trace</text>
+<rect class="node" x="770" y="667" width="200" height="88" rx="8"/><text x="788" y="690" class="tag">ASSISTIVE LISTENING</text><text x="788" y="717" class="name">PPA T35</text><text x="788" y="739" class="detail">Williams Sound FM</text>
+<rect class="node" x="1008" y="667" width="182" height="88" rx="8"/><text x="1024" y="690" class="tag">SANCTUARY</text><text x="1024" y="717" class="name">Receiver packs</text><text x="1024" y="739" class="detail">Reception not tested</text>
+</svg>
+</div>
+<figcaption class="legend"><span><i class="key arrow-key" aria-hidden="true"></i>Cyan arrow: operator-reported signal route</span><span><i class="key" aria-hidden="true"></i>Cyan line: traced cabling</span><span><i class="key saved-key arrow-key" aria-hidden="true"></i>Purple arrow: saved patch, not a cable trace</span><span><i class="key pending-key arrow-key" aria-hidden="true"></i>Dashed: still to verify</span></figcaption>
+</figure>
+<section aria-labelledby="route-reference">
+<h2 id="route-reference">Route reference</h2>
+<dl>
+<div><dt>Stage / SLink</dt><dd>The operator reports three analog XLR snakes into the AR2412: pink 1–8, green 9–16, and white 17–24. Each has eight inputs and four unwired returns. Far-end jack order and source assignments still need tracing. The traced cable path is SQ <code>SLink</code> → blue patch lead → booth jack <code>B-01:1</code> → <code>DSN-001</code> → stage rack port 1 → AR2412 <code>dSNAKE</code>. This is separate from the SQ’s audio-control <code>Network</code> port.</dd></div>
+<div><dt>SQ Local</dt><dd>Sennheiser ew 100 G3/G4 receiver outputs feed SQ Local inputs. Receiver-to-input socket assignments are unknown.</dd></div>
+<div><dt>Aux 1 · Monitor A</dt><dd>Reported unused, though the snapshot assigns it to Local output 1. Cabling to the booth QSC USA 370 Monitor A amp is unverified.</dd></div>
+<div><dt>Aux 2 · Monitor B</dt><dd>Saved to Local output 2. The operator reports the booth QSC USA 370 feeds the two Galaxy Audio Hot Spot HS7 choir monitors. Trace the cable from Local 2 to the amp and confirm amp channels.</dd></div>
+<div><dt>Aux 3–8 · In-ears</dt><dd>Saved to SLink outputs 1–6 in order; output 1 is assigned only the left side of stereo Aux 3, and Aux 4–8 are mono. The operator confirmed the three Shure PSM300 P3Ts are cabled to AR2412 line outputs 1–6. Which line output lands on each transmitter’s L/R input is still unverified.</dd></div>
+<div><dt>Aux 9 · TV</dt><dd>Separate stereo livestream mix, saved as ME 38 (L) and ME 39 (R). The operator confirms the TV-room ME-1 selects <code>TV</code> and recognizes it as stereo. Its analog feed goes to the livestream system for Facebook and YouTube. The physical ME distribution route, ME-1 output jack, encoder input mode and end-to-end stereo still need verification. See the <a href="tv-mix-checklist.html">TV mix rehearsal checklist</a>.</dd></div>
+<div><dt>Matrix 1 · HEARIN</dt><dd>Saved to Local output 12. The operator identifies it as the feed for the Williams Sound PPA T35 FM transmitter and personal assistive-listening receivers. A photo shows an XLR in its audio input and the display set to 72.900 MHz with <code>OFF AIR</code> showing at the time. Trace the cable back to Local 12 and check reception during sound check. This is separate from the musician in-ears.</dd></div>
+<div><dt>Main L/R · House</dt><dd>The saved SQ patch repeats L/R on SLink 9/10 and 11/12; Main L/R is also assigned to Local AES and USB 1/2. At the rack, AR2412 outputs 9/10 were traced to upper NEXO <code>Y001</code> inputs A/B and 11/12 to lower NEXO <code>Y002</code> inputs A/B. Both are NXAMP4x2 MK2. Amp input routing, speaker destinations, and which parallel output paths are in use still need checking.</dd></div>
+<div><dt>Other saved outputs</dt><dd><code>CD Out</code> is on SQ Local outputs 9 (L) and 10 (R); <code>LOBBY</code> is on Local output 14. The snapshot alone does not identify either cable’s destination.</dd></div>
+</dl>
+</section>
+<section aria-labelledby="rack-reference">
+<h2 id="rack-reference">Stage rack cable reference</h2>
+<dl>
+<div><dt>Rack panel</dt><dd>Currently labeled <code>S-001</code>; planned label <code>S-01</code>. With the label facing you and patch leads at the top, count right to left: port 1 <code>DSN-001</code> (AR2412 <code>dSNAKE</code> to booth); port 2 <code>MON-001</code> (AR2412 <code>MONITOR</code>, far end unknown); port 3 <code>SP-001</code> (lower NEXO switched network port, far end unknown). The lower amp’s second network port is jumpered to the upper amp; traffic is unverified.</dd></div>
+<div><dt>NEXO speaker wiring</dt><dd>Rear photos show upper <code>Y001</code> outputs A–D occupied by <code>SPK-101</code> through <code>SPK-104</code>, in order. Lower <code>Y002</code> has A <code>SPK-105</code>, B <code>SPK-106</code>, C empty, and D occupied with its tag obscured. These are rack-side observations, not a speaker destination map.</dd></div>
+<div><dt>ME distribution</dt><dd>The traced path is AR2412 <code>EXPANDER</code> → Seetronic <code>SE8FF-X</code> adapter → port 1 on the TP-Link <code>TL-SF1009P</code> by Snake 1. The switch’s downstream ME-1 ports, and whether it serves the TV-room ME-1, are unverified. This trace does not identify the far end of <code>MON-001</code>.</dd></div>
+</dl>
+</section>
+<footer class="muted">Based on operator reports, physical cable traces, and the saved scene. Not an end-to-end audio test.</footer>
+</main>
+</body>
+</html>
